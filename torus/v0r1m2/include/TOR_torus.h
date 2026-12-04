@@ -152,7 +152,14 @@ public:
   }  
   TOR_function J0 ()
   {
-    return array_base( blitz::j0( (array_base)m_ ) );  
+    // Recent Blitz++ releases no longer provide an array expression
+    // overload for the POSIX Bessel function j0(). Apply the scalar
+    // function explicitly instead of relying on blitz::j0.
+    TOR_function result(n_x(), n_y());
+    for (int i = 0; i < n_x(); ++i)
+      for (int j = 0; j < n_y(); ++j)
+        result.mat(i,j) = ::j0(m_(i,j));
+    return result;
   }  
   Num_type max ()
   {
